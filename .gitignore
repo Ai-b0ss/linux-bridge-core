@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 node_modules/
 .wrangler/
-cloudflare-worker/wrangler.toml
+cloudflare-worker/wrangler.jsonc
 cloudflare-worker/agent/cf-agent-settings.json
 *.env
 !*.env.example

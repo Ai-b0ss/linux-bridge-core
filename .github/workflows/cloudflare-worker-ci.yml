@@ -24,6 +24,6 @@ jobs:
         run: npm run test:contract
       - name: Dry-run wrangler bundle
         run: |
-          sed 's/<YOUR_OAUTH_KV_NAMESPACE_ID>/00000000000000000000000000000000/g' wrangler.jsonc.example > wrangler.toml
+          cp wrangler.jsonc.example wrangler.jsonc
           npx wrangler deploy --dry-run --outdir /tmp/wrangler-dryrun
-          rm -f wrangler.toml
+          rm -f wrangler.jsonc

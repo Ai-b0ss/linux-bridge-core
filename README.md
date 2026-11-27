@@ -67,10 +67,10 @@ npx wrangler login
 # Создайте KV namespace для OAuth-токенов
 npx wrangler kv namespace create OAUTH_KV
 ```
-Скопируйте `wrangler.jsonc.example` в `wrangler.toml`, впишите полученный `id` в `[[kv_namespaces]]` и задеплойте:
+Скопируйте `wrangler.jsonc.example` в `wrangler.jsonc`, впишите полученный `id` в `[[kv_namespaces]]` и задеплойте:
 ```bash
-cp wrangler.jsonc.example wrangler.toml
-# отредактируйте id KV в wrangler.toml
+cp wrangler.jsonc.example wrangler.jsonc
+# отредактируйте id KV в wrangler.jsonc
 npx wrangler deploy
 ```
 
