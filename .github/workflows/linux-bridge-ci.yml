@@ -1,0 +1,23 @@
+name: Linux Bridge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-linux-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check install.sh syntax
+        run: bash -n install.sh
+      - name: Compile Python modules
+        run: python3 -m compileall -q ff_linux_bridge tests
+      - name: Run Linux Bridge unit and Chromium CDP E2E tests
+        run: |
+          which google-chrome chromium chromium-browser || true
+          python3 -m unittest discover -s tests -v

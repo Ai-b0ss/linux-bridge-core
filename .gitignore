@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.wrangler/
+cloudflare-worker/wrangler.toml
+cloudflare-worker/agent/cf-agent-settings.json
+*.env
+!*.env.example

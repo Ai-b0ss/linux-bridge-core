@@ -1,0 +1,29 @@
+name: Cloudflare Worker CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Syntax check agent
+        run: node --check agent/cf-bridge-agent.mjs
+      - name: Run WebSocket Agent + DeviceHub + FlightController contract tests
+        run: npm run test:contract
+      - name: Dry-run wrangler bundle
+        run: |
+          cp wrangler.example.toml wrangler.toml
+          npx wrangler deploy --dry-run
+          rm -f wrangler.toml
