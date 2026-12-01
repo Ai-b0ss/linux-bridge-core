@@ -55,7 +55,7 @@ python3 -m ff_linux_bridge.server --port 39073
 
 Чтобы управлять Linux-машиной за домашним/офисным NAT из Gemini, Claude или любого MCP-клиента, поднимите **свой** Cloudflare Worker из папки [`cloudflare-worker/`](./cloudflare-worker/).
 
-Полный пошаговый гайд по воркеру лежит в [`cloudflare-worker/README.md`](./cloudflare-worker/README.md). Краткий чеклист:
+Конфигурация и исходники воркера лежат в [`cloudflare-worker/`](./cloudflare-worker/). Пошаговый чеклист:
 
 ### 1. Деплой Cloudflare Worker (один раз)
 Требуется Node.js 18+ и бесплатный аккаунт Cloudflare.
