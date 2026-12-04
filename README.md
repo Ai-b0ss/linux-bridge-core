@@ -140,3 +140,20 @@ npm run test:contract
 - Авторизация по `X-FF3-Key` в constant-time (`hmac.compare_digest`), секреты хранятся с правами `0600`.
 - CDP-подключения ограничены loopback (`127.0.0.1` / `localhost`).
 - Для ограничения файловых операций одной директорией задайте `FF_LINUX_WORKSPACE_ROOT=/path/to/workspace` в `bridge.env`.
+
+## VPN-Free GitHub Issues Transport (`ff-win-github-comment-v5`)
+
+Full Linux port of the Yan Bridge / Brother Bridge GitHub Issues transport (`github_transport/`). Uses zero external Python dependencies (`fcntl.flock`, `/proc/<pid>/stat`, SQLite WAL idempotency journal, ETag 304 polling, in-place result replacement, fast result cache, and automatic inbox rotation).
+
+```bash
+git clone https://github.com/Ai-b0ss/linux-bridge-core.git ~/linux-bridge-core
+cd ~/linux-bridge-core
+./install-github-transport.sh \
+  --repo Ai-b0ss/<private-support-repo> \
+  --issue 1 \
+  --device <DEVICE-NAME> \
+  --allowed-senders Ai-b0ss \
+  --token <GITHUB_PAT>
+```
+
+If `gh auth login` is already configured on the Linux machine, `--token` can be omitted.

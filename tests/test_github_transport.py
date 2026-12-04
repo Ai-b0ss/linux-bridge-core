@@ -230,8 +230,8 @@ class TestLinuxGitHubTransport(unittest.TestCase):
             bridge_proc = subprocess.Popen(
                 [sys.executable, "-m", "ff_linux_bridge.server", "--port", str(rpc_port), "--secret-file", str(secret_file), "--device", "TEST-LINUX"],
                 env=env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
             )
             daemon_proc = None
             try:
@@ -284,11 +284,12 @@ class TestLinuxGitHubTransport(unittest.TestCase):
                 ping_row = json.loads(cp_ping.stdout)
                 self.assertEqual(ping_row["result"]["schema"], "ff-win-github-comment-result-v5")
                 self.assertEqual(ping_row["result"]["http_status"], 200)
-                self.assertTrue(ping_row["result"]["response"]["ok"])
+                self.assertEqual(ping_row["result"]["outcome"], "PASS")
+                self.assertTrue(ping_row["result"]["result"]["ok"])
 
                 # Dispatch run_command via ff_linux_github_client
                 cp_cmd = subprocess.run(
-                    [sys.executable, "-m", "github_transport.ff_linux_github_client", "--config", str(cfg_path), "--op", "run_command", "--args", json.dumps({"command": "echo linux-gh-ok"})],
+                    [sys.executable, "-m", "github_transport.ff_linux_github_client", "--config", str(cfg_path), "--op", "run_shell", "--args", json.dumps({"command": "echo linux-gh-ok"})],
                     env=env,
                     capture_output=True,
                     text=True,
@@ -296,8 +297,9 @@ class TestLinuxGitHubTransport(unittest.TestCase):
                 )
                 self.assertEqual(cp_cmd.returncode, 0, msg=f"run_command failed: {cp_cmd.stderr}")
                 cmd_row = json.loads(cp_cmd.stdout)
-                self.assertTrue(cmd_row["result"]["response"]["ok"])
-                self.assertIn("linux-gh-ok", cmd_row["result"]["response"]["result"]["stdout"])
+                self.assertEqual(cmd_row["result"]["outcome"], "PASS")
+                self.assertTrue(cmd_row["result"]["result"]["ok"])
+                self.assertIn("linux-gh-ok", cmd_row["result"]["result"]["result"]["stdout"])
             finally:
                 for proc in (daemon_proc, bridge_proc):
                     if proc is not None:
